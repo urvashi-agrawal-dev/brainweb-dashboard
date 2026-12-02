@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
 const NAV_ITEMS = ["Overview", "Activity", "Content Analytics", "Platforms", "Insights", "Settings"] as const;
@@ -469,7 +470,8 @@ export default function Dashboard() {
     <main className="app-shell">
       <aside className="sidebar">
         <a className="brand" href="#" onClick={(event) => { event.preventDefault(); setActivePage("Overview"); }}>
-          <span className="brand-mark">B</span><span>BrainWeb<span className="brand-period">.</span></span>
+          <Image className="brand-mark" src="/brainweb-logo.png" alt="BrainWeb logo" width={30} height={30} />
+          <span>BrainWeb<span className="brand-period">.</span></span>
         </a>
         <p className="brand-caption">Understand your attention. Take control of your digital habits.</p>
         <p className="nav-caption">WORKSPACE</p>
