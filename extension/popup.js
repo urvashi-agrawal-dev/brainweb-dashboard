@@ -275,7 +275,7 @@ document.getElementById("trackingToggle")?.addEventListener("click", event => {
   chrome.runtime.sendMessage(
     {
       type: "SET_TRACKING",
-      enabled: button.textContent !== "Resume tracking"
+      enabled: button.textContent === "Resume tracking"
     },
     response => {
       button.disabled = false;

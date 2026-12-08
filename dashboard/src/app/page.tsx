@@ -499,7 +499,6 @@ export default function Dashboard() {
             <button className="icon-button" onClick={() => void refresh(true)} aria-label="Refresh analytics" title="Refresh analytics">
               <span className={refreshing ? "refresh-symbol spinning" : "refresh-symbol"}>↻</span>
             </button>
-            <span className="avatar">B</span>
           </div>
         </header>
 

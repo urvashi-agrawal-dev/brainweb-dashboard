@@ -436,5 +436,41 @@
     visibilityObserver.disconnect();
   });
 
+  // -----------------------------
+  // TRACKING STATE LISTENER
+  // -----------------------------
+
+  // React immediately when the user pauses or resumes tracking
+  // via the popup or dashboard, without requiring a page refresh.
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local" || !("trackingEnabled" in changes)) return;
+
+    const enabled = changes.trackingEnabled.newValue !== false;
+
+    if (enabled) {
+      // Tracking resumed: re-attach the mutation observer so new
+      // posts are picked up and start listening for activity again.
+      mutationObserver.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+    } else {
+      // Tracking paused: stop the session so active time stops
+      // accumulating, cancel all pending visibility timers so
+      // in-flight posts are not counted, and disconnect the
+      // mutation observer so no new posts are queued.
+      stopSession();
+
+      // Clear all pending visibility timers.
+      getPosts().forEach(post => {
+        clearTimeout(timers.get(post));
+        timers.delete(post);
+      });
+
+      mutationObserver.disconnect();
+    }
+  });
+
   console.log(`[BrainWeb] Tracker active: ${platform}`);
 })();
