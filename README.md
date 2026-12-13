@@ -1,5 +1,5 @@
 # BrainWeb
-
+Extension link:https://chromewebstore.google.com/detail/cfgbifakngcommldcpanbjomajbklpon?utm_source=item-share-cb
 ### Understand your browsing habits. Take control of your attention.
 
 BrainWeb is a privacy-first Chrome extension that tracks your browsing activity on **X (Twitter) and LinkedIn** and turns it into meaningful insights through a dedicated analytics dashboard.
@@ -194,8 +194,7 @@ For bugs or suggestions, open an issue in the GitHub repository.
 
 - GitHub: [@urvashi-agrawal-dev](https://github.com/urvashi-agrawal-dev)
 - LinkedIn: [Urvashi Agrawal](https://linkedin.com/in/uraviva/)
-- Portfolio: [urvashi-agrawal.dev](https://urvashi-agrawal.dev)
-
+- Portfolio: [[urvashiagrawal.site](https://www.urvashiagrawal.site/)
 ---
 
 ## License
