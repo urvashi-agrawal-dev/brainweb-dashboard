@@ -194,7 +194,7 @@ For bugs or suggestions, open an issue in the GitHub repository.
 
 - GitHub: [@urvashi-agrawal-dev](https://github.com/urvashi-agrawal-dev)
 - LinkedIn: [Urvashi Agrawal](https://linkedin.com/in/uraviva/)
-- Portfolio: [[urvashiagrawal.site](https://www.urvashiagrawal.site/)
+- Portfolio: [urvashiagrawal.site](https://www.urvashiagrawal.site/)
 ---
 
 ## License
