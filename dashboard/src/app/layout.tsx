@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,8 +14,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BrainWeb | Personal consumption analytics",
-  description: "A privacy-first content consumption and active-time tracker for X and LinkedIn.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "BrainWeb — LinkedIn & X time and content consumption tracker",
+    template: "%s | BrainWeb",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: "Urvashi Agrawal", url: "https://urvashi-agrawal.dev" }],
+  creator: "Urvashi Agrawal",
+  icons: { icon: "/favicon.ico", apple: "/brainweb-logo.png" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0c0f13",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | BrainWeb",
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
   description:
     "How BrainWeb handles your data: local-only tracking statistics, no accounts, and no transmission of your activity to BrainWeb servers.",
-};
+  path: "/privacy",
+});
 
 const sections = [
   {
@@ -21,6 +23,14 @@ const sections = [
       "BrainWeb processes the following information entirely on your device:",
       "Post counts, content classifications (text, video, article, image), sponsored and organic counts, and active-time statistics, aggregated per platform and per day.",
       "To classify whether a post is sponsored, BrainWeb checks the text of specific sponsored/promoted disclosure labels shown by X and LinkedIn. It does not read or store the actual body text of posts, images, videos, or other page content — only counts and classifications derived from page elements.",
+    ],
+  },
+  {
+    title: "Browser permissions and why BrainWeb needs them",
+    body: [
+      'Read and change your data on www.linkedin.com and x.com — BrainWeb injects a content script into these two sites to observe visible posts as you scroll. It detects which posts enter your viewport, classifies their content type (text, video, article, or image), identifies sponsored or promoted content, and measures how long a focused, active tab is in use. BrainWeb does not modify your posts, send messages, publish content, or perform any actions on your social media accounts on your behalf.',
+      'Read your browsing history — Chrome displays this warning because BrainWeb requests the "tabs" permission, which the extension uses to identify whether a tab showing X or LinkedIn is currently active and in a focused window, to detect when you switch away from a tracked tab, and to close the active time session when a tab is closed or navigated away from a supported site. BrainWeb does not access your historical browsing records through Chrome\'s History API, and it does not record or store any browsing activity on sites other than X and LinkedIn.',
+      'Storage — BrainWeb uses Chrome\'s storage permission to save your consumption statistics (post counts, content classifications, and active-time totals) and your tracking preferences (such as whether tracking is paused) locally within your browser profile. No data is written to any server or external storage.',
     ],
   },
   {
@@ -59,14 +69,14 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[var(--background)] px-5 py-10 text-[var(--text)]">
+    <div className="px-5 py-16 text-[var(--text)]">
       <article className="mx-auto w-full max-w-3xl">
         <header className="mb-10">
           <Link
             href="/"
             className="mb-6 inline-flex items-center gap-2 text-xs text-[var(--muted)] transition-colors hover:text-[var(--green)]"
           >
-            ← Back to BrainWeb
+            ← Back to home
           </Link>
           <h1 className="text-3xl font-semibold tracking-tight">
             Privacy Policy
@@ -106,6 +116,6 @@ export default function PrivacyPage() {
           tracker for X and LinkedIn.
         </footer>
       </article>
-    </main>
+    </div>
   );
 }

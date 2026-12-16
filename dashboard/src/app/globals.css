@@ -265,3 +265,5 @@ button { font: inherit; }
   .current-date { font-size: 9px; }
   .disconnected-state { min-height: 350px; padding: 23px; }
 }
+
+.disconnected-state a.secondary-button { margin-top: 10px; text-decoration: none; }

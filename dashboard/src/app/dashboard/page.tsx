@@ -7,6 +7,11 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 const NAV_ITEMS = ["Overview", "Activity", "Content Analytics", "Platforms", "Insights", "Settings"] as const;
 const PERIODS = ["Today", "Yesterday", "Last 7 Days", "Last 30 Days", "All Time"] as const;
 const EXTENSION_ID_PATTERN = /^[a-p]{32}$/;
+// ID of the extension published on the Chrome Web Store. Used when the
+// dashboard is opened directly (for example from the website navigation)
+// instead of from the extension popup, which always passes ?extensionId=.
+const PUBLISHED_EXTENSION_ID = "cfgbifakngcommldcpanbjomajbklpon";
+const CHROME_WEB_STORE_URL = `https://chromewebstore.google.com/detail/${PUBLISHED_EXTENSION_ID}`;
 
 type PlatformStats = {
   posts: number;
@@ -70,7 +75,7 @@ function requestExtension(extensionId: string, type: string, enabled?: boolean):
   return new Promise((resolve, reject) => {
     const runtime = window.chrome?.runtime;
     if (!runtime?.sendMessage) {
-      reject(new ExtensionConnectionError("Open this dashboard in Chrome to connect to the BrainWeb extension."));
+      reject(new ExtensionConnectionError("BrainWeb isn't installed in this browser. Add it from the Chrome Web Store, then refresh this page."));
       return;
     }
 
@@ -370,7 +375,8 @@ export default function Dashboard() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const ids = new URLSearchParams(window.location.search).getAll("extensionId");
-      const candidate = ids.length === 1 ? ids[0] : "";
+      // No ID in the URL: try the Chrome Web Store build of BrainWeb.
+      const candidate = ids.length === 0 ? PUBLISHED_EXTENSION_ID : ids.length === 1 ? ids[0] : "";
       if (!EXTENSION_ID_PATTERN.test(candidate)) {
         // Not a messaging failure: the disconnected state below
         // already explains how to connect via the extension popup.
@@ -523,6 +529,7 @@ export default function Dashboard() {
             <div className="disconnected-mark">↗</div><h2>Connect your BrainWeb extension</h2>
             <p>Install and enable the BrainWeb extension in Chrome, then refresh this page. Your dashboard only reads analytics stored locally by the extension.</p>
             {extensionId && <button className="primary-button" onClick={() => void refresh(true)}>Try connecting again</button>}
+            <a className="secondary-button" href={CHROME_WEB_STORE_URL} target="_blank" rel="noopener noreferrer">Add BrainWeb to Chrome ↗</a>
             {extensionId
               ? <span>Extension ID for this Chrome profile: <code>{extensionId}</code></span>
               : <span>Open the dashboard using the BrainWeb extension popup.</span>}

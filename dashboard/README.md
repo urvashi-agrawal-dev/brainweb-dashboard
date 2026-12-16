@@ -18,3 +18,35 @@ Before packaging for production, set `environment` to `"production"` and set bot
 ## Privacy and analytics
 
 The extension records numerical counts, content categories, active seconds, local calendar dates, and platform classifications. Temporary salted hashes of post identifiers are kept in per-tab session storage solely to avoid recounting posts after a reload; those hashes are not sent to the extension or included in analytics and expire with the tab session. BrainWeb does not collect post text, private messages, credentials, screenshots, or full browsing history. Sponsored classification uses explicit platform DOM labels; when no reliable label is present, a post is counted as organic, so platform markup changes can affect this classification. Export and clear actions are available from the dashboard Settings page; clearing requires confirmation.
+
+## Website routes
+
+The app now serves the public website and the dashboard together:
+
+| Route | What it is |
+|---|---|
+| `/` | Marketing landing page (server-rendered) |
+| `/dashboard` | The analytics dashboard (unchanged functionality) |
+| `/privacy` | Privacy policy |
+| `/blog`, `/blog/[slug]` | Blog, generated from Markdown files in `content/blog/` |
+
+Extension versions up to 0.4.1 open the dashboard at `/?extensionId=<id>`. `next.config.ts` redirects any `/` request that carries an `extensionId` query parameter to `/dashboard`, keeping the parameter, so existing installs keep working. Opening `/dashboard` without the parameter connects to the Chrome Web Store build (`cfgbifakngcommldcpanbjomajbklpon`).
+
+### Writing a blog post
+
+Add `content/blog/<slug>.md` with front matter:
+
+```md
+---
+title: Post title
+description: One or two sentences for search results and social cards.
+date: 2026-12-15
+keywords: comma, separated, keywords
+---
+```
+
+The post appears on `/blog`, in `sitemap.xml`, and gets its own metadata and structured data automatically.
+
+### Site settings
+
+URLs, the founder links, the feedback link and the optional YouTube demo video ID live in `src/lib/site.ts`. Set `NEXT_PUBLIC_SITE_URL` if the site moves to a custom domain.
