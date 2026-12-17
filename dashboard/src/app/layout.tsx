@@ -20,6 +20,9 @@ export const metadata: Metadata = {
     template: "%s | BrainWeb",
   },
   description: SITE_DESCRIPTION,
+  verification: {
+    google: "VTb0VqoOWmptFdEi8jRqIIKjB426mAZ-iAKo66vOdtw",
+  },
   applicationName: SITE_NAME,
   authors: [{ name: "Urvashi Agrawal", url: "https://urvashi-agrawal.dev" }],
   creator: "Urvashi Agrawal",
